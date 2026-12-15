@@ -1,0 +1,11 @@
+{
+  "name": "Servidor Valdir — Candidaturas",
+  "short_name": "Servidor Valdir",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d6efd",
+  "description": "Acompanhe candidaturas a vagas de emprego no Samsung Internet.",
+  "icons": []
+}

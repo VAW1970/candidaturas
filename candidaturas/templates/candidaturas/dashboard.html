@@ -1,0 +1,131 @@
+{% extends 'candidaturas/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card mb-4 border-start border-primary shadow-sm">
+  <div class="card-body">
+    <div class="d-flex align-items-center">
+      <div class="flex-shrink-0">
+        <i class="bi bi-house-door fs-1 text-primary"></i>
+      </div>
+      <div class="flex-grow-1 ms-3">
+        <h5 class="card-title mb-1">Servidor Valdir</h5>
+        <p class="card-text mb-0 text-muted small">
+          Acompanhe aqui suas candidaturas a vagas. Total de {{ total }} vaga{{ total|pluralize:",s" }} cadastrada{{ total|pluralize:",s" }}.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mt-3">
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card text-center py-3">
+      <div class="card-body">
+        <h5 class="card-title text-muted small">Total de candidaturas</h5>
+        <h2 class="card-text">{{ total }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card text-center py-3 border-primary">
+      <div class="card-body">
+        <h5 class="card-title text-muted small">Enviadas</h5>
+        <h2 class="card-text text-primary">{{ contagens.enviada|default:0 }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card text-center py-3 border-info">
+      <div class="card-body">
+        <h5 class="card-title text-muted small">Entrevista</h5>
+        <h2 class="card-text text-info">{{ contagens.entrevista|default:0 }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card text-center py-3 border-success">
+      <div class="card-body">
+        <h5 class="card-title text-muted small">Aceitas</h5>
+        <h2 class="card-text text-success">{{ contagens.aceita|default:0 }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mt-4">
+  <div class="col-12 col-md-6">
+    <div class="card">
+      <div class="card-header">
+        <h6 class="mb-0">Candidaturas por status</h6>
+      </div>
+      <div class="card-body p-3">
+        <canvas id="graficoStatus" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6">
+    <div class="card">
+      <div class="card-header">
+        <h6 class="mb-0">Últimos 6 meses</h6>
+      </div>
+      <div class="card-body p-3">
+        <canvas id="graficoMensal" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <a class="btn btn-outline-secondary" href="{% url 'lista' %}">
+    <i class="bi bi-table"></i> Ver lista completa
+  </a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const statusData = {{ dados_status|safe }};
+const mensalData = {{ dados_mensais|safe }};
+
+const cores = {
+  enviada: '#0d6efd',
+  entrevista: '#0dcaf0',
+  aceita: '#198754',
+  rejeitada: '#dc3545',
+  desistiu: '#6c757d',
+};
+
+new Chart(document.getElementById('graficoStatus'), {
+  type: 'doughnut',
+  data: {
+    labels: statusData.map(d => d.status),
+    datasets: [{
+      data: statusData.map(d => d.n),
+      backgroundColor: statusData.map(d => cores[d.status] || '#adb5bd'),
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'bottom' } }
+  }
+});
+
+new Chart(document.getElementById('graficoMensal'), {
+  type: 'bar',
+  data: {
+    labels: mensalData.map(d => 'Mês ' + d.data_candidatura__month),
+    datasets: [{
+      label: 'Candidaturas',
+      data: mensalData.map(d => d.n),
+      backgroundColor: '#0d6efd'
+    }]
+  },
+  options: {
+    responsive: true,
+    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+    plugins: { legend: { display: false } }
+  }
+});
+</script>
+{% endblock %}

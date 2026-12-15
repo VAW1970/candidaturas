@@ -1,0 +1,79 @@
+{% extends 'candidaturas/base.html' %}
+{% block title %}{% if editar %}Editar{% else %}Nova candidatura{% endif %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h6 class="mb-0">
+          <i class="bi bi-{% if editar %}pencil-square{% else %}person-plus{% endif %}"></i>
+          {% if editar %}Editar candidatura{% else %}Nova candidatura{% endif %}
+        </h6>
+        <a href="{% if editar %}{% url 'detalhe' vaga.pk %}{% else %}{% url 'lista' %}{% endif %}" class="btn btn-sm btn-outline-secondary">Voltar</a>
+      </div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          <div class="row g-3">
+            <div class="col-12">
+              {{ form.empresa.label_tag }}
+              {{ form.empresa }}
+              {{ form.empresa.errors }}
+            </div>
+            <div class="col-12">
+              {{ form.cargo.label_tag }}
+              {{ form.cargo }}
+              {{ form.cargo.errors }}
+            </div>
+            <div class="col-12 col-md-6">
+              {{ form.link.label_tag }}
+              {{ form.link }}
+              {{ form.link.errors }}
+            </div>
+            <div class="col-12 col-md-6">
+              {{ form.status.label_tag }}
+              {{ form.status }}
+              {{ form.status.errors }}
+            </div>
+            <div class="col-12 col-md-6">
+              {{ form.data_candidatura.label_tag }}
+              {{ form.data_candidatura }}
+              {{ form.data_candidatura.errors }}
+            </div>
+            <div class="col-12 col-md-6">
+              {{ form.nota.label_tag }}
+              {{ form.nota }}
+              {{ form.nota.errors }}
+            </div>
+            <div class="col-12">
+              {{ form.observacoes.label_tag }}
+              {{ form.observacoes }}
+              {{ form.observacoes.errors }}
+            </div>
+            <div class="col-12">
+              {{ form.curriculo.label_tag }}
+              {{ form.curriculo }}
+              {{ form.curriculo.errors }}
+              {% if editar and vaga.tem_curriculo %}
+                <div class="mt-2">
+                  <a href="{{ vaga.curriculo.url }}" class="btn btn-sm btn-outline-primary" target="_blank">
+                    <i class="bi bi-file-earmark-text"></i> Ver currículo atual
+                  </a>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+          <hr>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-save"></i> {% if editar %}Salvar{% else %}Cadastrar{% endif %}
+            </button>
+            <a href="{% url 'lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

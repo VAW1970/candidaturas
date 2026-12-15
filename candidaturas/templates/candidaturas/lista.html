@@ -1,0 +1,77 @@
+{% extends 'candidaturas/base.html' %}
+{% block title %}Candidaturas{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <h5><i class="bi bi-list-task"></i> Minhas candidaturas</h5>
+  <form method="get" class="d-flex">
+    <select name="status" class="form-select form-select-sm me-2" onchange="this.form.submit()">
+      <option value="" {% if not status_atual %}selected{% endif %}>Todos os status</option>
+      {% for chave, rotulo in statuses %}
+        <option value="{{ chave }}" {% if status_atual == chave %}selected{% endif %}>
+          {{ rotulo }}
+        </option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+{% if vagas %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Empresa</th>
+        <th>Cargo</th>
+        <th>Status</th>
+        <th>Data</th>
+        <th>Nota</th>
+        <th>Currículo</th>
+        <th class="text-end">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for vaga in vagas %}
+      <tr>
+        <td>{{ vaga.empresa }}</td>
+        <td>{{ vaga.cargo }}</td>
+        <td>
+          <span class="badge badge-status
+            {% if vaga.status == 'aceita' %}bg-success
+            {% elif vaga.status == 'entrevista' %}bg-info
+            {% elif vaga.status == 'rejeitada' %}bg-danger
+            {% elif vaga.status == 'desistiu' %}bg-secondary
+            {% else %}bg-primary{% endif %}">
+            {{ vaga.status_label }}
+          </span>
+        </td>
+        <td>{{ vaga.data_candidatura|date:"d/m/Y" }}</td>
+        <td>{{ vaga.nota|default:"—" }}</td>
+        <td>
+          {% if vaga.tem_curriculo %}
+            <a href="{{ vaga.curriculo.url }}" class="file-link text-decoration-none" download>
+              <i class="bi bi-file-earmark-text"></i> baixar
+            </a>
+          {% else %}
+            <span class="text-muted small">—</span>
+          {% endif %}
+        </td>
+        <td class="text-end">
+          <a href="{% url 'detalhe' vaga.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+          <a href="{% url 'editar' vaga.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form action="{% url 'excluir' vaga.pk %}" method="post" class="d-inline" onclick="return confirm('Excluir esta candidatura?')">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-msg">
+  <i class="bi bi-inbox fs-1"></i>
+  <p class="mt-2">Nenhuma candidatura cadastrada. Comece clicando em <strong>Nova</strong>.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,70 @@
+.layout-wrapper {
+  display: flex;
+  min-height: calc(100vh - 56px);
+}
+.sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: #f8f9fa;
+  border-right: 1px solid #dee2e6;
+  padding: 1rem;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.sidebar-link {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  color: #495057;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+.sidebar-link:hover {
+  background: #e9ecef;
+  color: #0d6efd;
+}
+.sidebar-link.active {
+  background: #0d6efd;
+  color: #fff;
+}
+.content {
+  flex: 1;
+  padding: 1rem 1.5rem;
+}
+body {
+  background-color: #f8f9fa;
+}
+.card {
+  border: none;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+.badge-status {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+.navbar-brand {
+  font-weight: 700;
+}
+.table tbody tr td a {
+  text-decoration: none;
+}
+.empty-msg {
+  color: #6c757d;
+  text-align: center;
+  padding: 2rem 0;
+}
+.file-link {
+  word-break: break-all;
+  font-size: 0.9rem;
+}
